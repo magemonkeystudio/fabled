@@ -40,6 +40,7 @@ public class ValueLoreSlotMechanic extends MechanicComponent {
     private static final String MULTIPLIER = "multiplier";
     private static final String SLOT       = "slot";
     private static final String SAVE       = "save";
+    private static final String SUM_ALL    = "sum-all";
 
     @Override
     public String getKey() {
@@ -61,13 +62,14 @@ public class ValueLoreSlotMechanic extends MechanicComponent {
             return false;
         }
 
-        String key        = settings.getString(KEY);
-        double multiplier = parseValues(caster, MULTIPLIER, level, 1);
-        int    slot       = settings.getInt(SLOT);
-        String regex      = settings.getString(REGEX, "Damage: {value}");
+        String  key        = settings.getString(KEY);
+        double  multiplier = parseValues(caster, MULTIPLIER, level, 1);
+        int     slot       = settings.getInt(SLOT);
+        boolean sumAll     = settings.getBool(SUM_ALL, false);
+        String  regex      = settings.getString(REGEX, "Damage: {value}");
 
         ItemStack item = ((Player) caster).getInventory().getItem(slot);
 
-        return ItemChecker.findLore(caster, item, regex, key, multiplier, settings.getBool(SAVE, false));
+        return ItemChecker.findLore(caster, item, regex, key, multiplier, settings.getBool(SAVE, false), sumAll);
     }
 }
