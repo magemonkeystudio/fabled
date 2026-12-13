@@ -85,7 +85,10 @@ public class ShieldManager implements BuffProvider {
 
     @Override
     public double scaleValue(String identifier, @NotNull LivingEntity entity, double value) {
-        identifier = PrefixHelper.stripPrefix("FABLED", identifier);
+        // Only Fabled's own calls, which carry its prefix, are damage here. Other plugins also scale their
+        // stats through the registry, such as Divinity's defense values, and a shield would shrink those.
+        String classifier = PrefixHelper.stripPrefix("FABLED", identifier);
+        if (classifier.equals(identifier)) return value;
 
         ShieldDetails details = getShieldDetails(entity);
         // If they don't have any shield effects, return the unmodified value
@@ -96,7 +99,7 @@ public class ShieldManager implements BuffProvider {
         double scaled = value;
         for (ShieldEffect effect : details.getActiveEffects()) {
             // If the effect's classifier matches the identifier, scale the value
-            if (!effect.getClassifier().equals(identifier)) continue;
+            if (!effect.getClassifier().equals(classifier)) continue;
 
             scaled = effect.damageAndDisplay(scaled, entity);
         }
