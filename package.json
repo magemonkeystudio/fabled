@@ -25,7 +25,7 @@
 		"fake-indexeddb": "^6.2.9",
 		"globals": "^17.15.0",
 		"jsdom": "^31.1.0",
-		"prettier": "^3.10.2",
+		"prettier": "^3.10.3",
 		"prettier-plugin-svelte": "^4.2.0",
 		"svelte": "^5.60.1",
 		"svelte-check": "^4.7.9",
