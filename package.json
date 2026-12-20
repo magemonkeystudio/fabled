@@ -17,7 +17,7 @@
 		"@sveltejs/kit": "^3.5.3",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@types/uuid": "^11.0.0",
-		"@typescript-eslint/eslint-plugin": "^8.67.0",
+		"@typescript-eslint/eslint-plugin": "^8.76.0",
 		"@typescript-eslint/parser": "^8.76.0",
 		"eslint": "^10.16.0",
 		"eslint-config-prettier": "^10.2.0",
