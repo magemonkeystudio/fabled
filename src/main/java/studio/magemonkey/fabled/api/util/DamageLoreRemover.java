@@ -102,7 +102,9 @@ public class DamageLoreRemover {
         }
 
         for (ItemFlag flag : ItemFlag.values()) {
-            itemMeta.addItemFlags(flag);
+            if (!flag.name().equals("HIDE_LORE")) {
+                itemMeta.addItemFlags(flag);
+            }
         }
 
         item.setItemMeta(itemMeta);
