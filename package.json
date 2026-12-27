@@ -15,7 +15,7 @@
 	"devDependencies": {
 		"@sveltejs/adapter-static": "^4.0.2",
 		"@sveltejs/kit": "^3.5.3",
-		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
 		"@types/uuid": "^11.0.0",
 		"@typescript-eslint/eslint-plugin": "^8.77.0",
 		"@typescript-eslint/parser": "^8.76.0",
