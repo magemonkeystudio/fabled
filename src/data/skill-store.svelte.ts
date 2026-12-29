@@ -1,6 +1,6 @@
 import type { Unsubscriber, Writable } from 'svelte/store';
 import { get, writable } from 'svelte/store';
-import { sort, toEditorCase } from '$api/api';
+import { parseBool, sort, toEditorCase } from '$api/api';
 import { parseYaml } from '$api/yaml';
 import { active, saveError } from './store';
 import { goto } from '$app/navigation';
@@ -225,8 +225,8 @@ export default class FabledSkill implements Serializable {
     if (yaml['max-level']) this.maxLevel = yaml['max-level'];
     if (yaml['skill-req']) this.skillReqStr = yaml['skill-req'];
     if (yaml['skill-req-lvl']) this.skillReqLevel = yaml['skill-req-lvl'];
-    if (yaml['needs-permission'] !== undefined) this.permission = yaml['needs-permission'];
-    if (yaml['cooldown-message'] !== undefined) this.cooldownMessage = yaml['cooldown-message'];
+    if (yaml['needs-permission'] !== undefined) this.permission = parseBool(yaml['needs-permission']);
+    if (yaml['cooldown-message'] !== undefined) this.cooldownMessage = parseBool(yaml['cooldown-message']);
     if (yaml.msg) this.castMessage = yaml.msg;
     if (yaml.combo) this.combo = yaml.combo;
 
