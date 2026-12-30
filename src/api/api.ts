@@ -56,7 +56,8 @@ export const localStore = <T>(key: string, def: T) => {
 	};
 };
 
-export const parseBool = (val: string | boolean | undefined) => {
+export const parseBool = (val: unknown): boolean => {
 	if (typeof val === 'boolean') return val;
-	return val?.toLowerCase().trim() === 'true';
+	if (typeof val !== 'string') return false;
+	return val.toLowerCase().trim() === 'true';
 };

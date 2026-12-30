@@ -2,6 +2,7 @@ import FabledComponent                                from './fabled-component.s
 import type { ComponentOption }                       from '../options/options';
 import type { ComponentData, Unknown, YamlComponent } from '$api/types';
 import Registry                                       from '$api/components/registry';
+import { parseBool }                                  from '$api/api';
 
 export default class FabledMechanic extends FabledComponent {
 	iconKey      = $state('');
@@ -42,7 +43,7 @@ export default class FabledMechanic extends FabledComponent {
 
 		if (data) this.data.forEach((opt: ComponentOption) => opt.deserialize(data));
 		this.iconKey      = <string>data['icon-key'];
-		this.countsAsCast = data.counts === undefined ? true : <boolean>data.counts;
+		this.countsAsCast = data.counts === undefined ? true : parseBool(data.counts);
 
 		if (yaml.children && Object.keys(yaml.children).length > 0) {
 			this.setComponents(Registry.deserializeComponents(yaml.children));

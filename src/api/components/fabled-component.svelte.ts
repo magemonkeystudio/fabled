@@ -5,6 +5,7 @@ import {
 import type { ComponentData, PreviewData, Unknown, YamlComponent, YamlComponentData } from '$api/types';
 import type { Writable }                                                              from 'svelte/store';
 import { get, writable }                                                              from 'svelte/store';
+import { parseBool }                                                                  from '$api/api';
 
 export default abstract class FabledComponent extends Constructable {
 	public type: 'trigger' | 'condition' | 'mechanic' | 'target';
@@ -171,7 +172,7 @@ export default abstract class FabledComponent extends Constructable {
 	public deserialize(yaml: YamlComponent): void {
 		const preview = yaml.preview;
 		if (preview) {
-			this.enablePreview = preview.enabled;
+			this.enablePreview = parseBool(preview.enabled);
 			this.preview.forEach((opt: ComponentOption) => opt.deserialize(preview));
 		}
 
